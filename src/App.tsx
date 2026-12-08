@@ -3,7 +3,14 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { ToastProvider } from './components/Toast';
 import { ResumePreviewProvider } from './components/ResumePreviewModal';
+import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
+import { AboutPage } from './pages/AboutPage';
+import { SkillsPage } from './pages/SkillsPage';
+import { ProjectsPage } from './pages/ProjectsPage';
+import { ExperiencePage } from './pages/ExperiencePage';
+import { ResumePage } from './pages/ResumePage';
+import { ContactPage } from './pages/ContactPage';
 import { NotFound } from './pages/NotFound';
 
 export const App: React.FC = () => {
@@ -13,7 +20,15 @@ export const App: React.FC = () => {
         <ResumePreviewProvider>
           <BrowserRouter>
             <Routes>
-              <Route path="/" element={<Home />} />
+              <Route element={<Layout />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/skills" element={<SkillsPage />} />
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/experience" element={<ExperiencePage />} />
+                <Route path="/resume" element={<ResumePage />} />
+                <Route path="/contact" element={<ContactPage />} />
+              </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>

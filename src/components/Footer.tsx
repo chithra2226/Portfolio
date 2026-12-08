@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 import { isConfiguredUrl, portfolioData } from '../data/portfolioData';
 import { useToast } from './Toast';
@@ -8,10 +9,6 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
   const hasLinkedIn = isConfiguredUrl(portfolioData.linkedin);
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -20,36 +17,30 @@ export const Footer: React.FC = () => {
     <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#050811]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-200/70 dark:border-slate-800/80">
-          {/* Brand */}
+          {/* Identity */}
           <div>
-            <button
-              type="button"
+            <Link
+              to="/"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
+              className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white hover:text-blue-500 transition-colors"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-sm font-extrabold text-white">
-                SC
-              </span>
-              <span className="font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                SC<span className="text-blue-500">.</span>
-              </span>
-            </button>
-            <p className="mt-2.5 max-w-sm text-sm text-slate-600 dark:text-slate-400">
-              {portfolioData.personal.name} — {portfolioData.personal.headline}
+              {portfolioData.personal.name}
+            </Link>
+            <p className="mt-1.5 max-w-sm text-sm text-slate-600 dark:text-slate-400">
+              {portfolioData.personal.headline}
             </p>
           </div>
 
-          {/* Quick Navigation */}
+          {/* Quick Page Navigation */}
           <nav aria-label="Footer Quick Navigation" className="flex flex-wrap gap-x-5 gap-y-2">
             {portfolioData.navLinks.map((link) => (
-              <button
+              <Link
                 key={link.id}
-                type="button"
-                onClick={() => scrollTo(link.id)}
+                to={link.path}
                 className="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
               >
                 {link.label}
-              </button>
+              </Link>
             ))}
           </nav>
 

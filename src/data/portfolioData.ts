@@ -134,14 +134,13 @@ export const portfolioData = {
   resume: '/resume.pdf',
 
   navLinks: [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'education', label: 'Education' },
-    { id: 'certifications', label: 'Certifications' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'home', path: '/', label: 'Home' },
+    { id: 'about', path: '/about', label: 'About' },
+    { id: 'skills', path: '/skills', label: 'Skills' },
+    { id: 'projects', path: '/projects', label: 'Projects' },
+    { id: 'experience', path: '/experience', label: 'Experience' },
+    { id: 'resume', path: '/resume', label: 'Resume' },
+    { id: 'contact', path: '/contact', label: 'Contact' },
   ],
 
   about: {

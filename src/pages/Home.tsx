@@ -1,73 +1,98 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp } from 'lucide-react';
-import { portfolioData } from '../data/portfolioData';
-import { useTheme } from '../hooks/useTheme';
-import { useActiveSection } from '../hooks/useActiveSection';
-import { Navbar } from '../components/Navbar';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Briefcase, Code2, FileText, FolderGit2, Mail, User } from 'lucide-react';
 import { Hero } from '../components/Hero';
-import { About } from '../components/About';
-import { Skills } from '../components/Skills';
-import { Experience } from '../components/Experience';
-import { Projects } from '../components/Projects';
-import { Education } from '../components/Education';
-import { Certifications } from '../components/Certifications';
-import { Achievements } from '../components/Achievements';
-import { Contact } from '../components/Contact';
-import { Footer } from '../components/Footer';
 
-const SECTION_IDS = portfolioData.navLinks.map((n) => n.id);
+const QUICK_DESTINATIONS = [
+  {
+    to: '/about',
+    title: 'About & Education',
+    description: 'B.E. CSE (8.89 CGPA), academic background & leadership.',
+    icon: User,
+  },
+  {
+    to: '/skills',
+    title: 'Skills & Certifications',
+    description: 'Java, React, Flutter, NPTEL, AWS Academy & workshops.',
+    icon: Code2,
+  },
+  {
+    to: '/projects',
+    title: 'Featured Projects',
+    description: 'Live demos & GitHub repositories across Flutter and React.',
+    icon: FolderGit2,
+  },
+  {
+    to: '/experience',
+    title: 'Internship Experience',
+    description: 'React Development Internship at Signpro Technologies.',
+    icon: Briefcase,
+  },
+  {
+    to: '/resume',
+    title: 'ATS Resume',
+    description: 'View live A4 single-page resume & download instant PDF.',
+    icon: FileText,
+  },
+  {
+    to: '/contact',
+    title: 'Contact Me',
+    description: 'Send a message directly or connect via email, phone & LinkedIn.',
+    icon: Mail,
+  },
+];
 
 export const Home: React.FC = () => {
-  const { theme, toggleTheme } = useTheme();
-  const activeSection = useActiveSection(SECTION_IDS);
-  const [showFloatingTop, setShowFloatingTop] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setShowFloatingTop(window.scrollY > 500);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar
-        activeSection={activeSection}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-      />
+    <>
+      <Hero />
 
-      <main className="flex-1">
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Education />
-        <Certifications />
-        <Achievements />
-        <Contact />
-      </main>
+      {/* Compact Hybrid Directory Strip */}
+      <section className="py-14 border-t border-slate-200/70 dark:border-slate-800/70 bg-slate-50/70 dark:bg-slate-950/50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400">
+                Explore Portfolio
+              </p>
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Jump Directly to Any Section
+              </h2>
+            </div>
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              Clean multi-page navigation with zero endless scrolling.
+            </p>
+          </div>
 
-      <Footer />
-
-      {/* Floating Back-to-Top button */}
-      <AnimatePresence>
-        {showFloatingTop && (
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, scale: 0.85, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.85, y: 12 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            aria-label="Scroll back to top"
-            className="fixed bottom-6 left-6 z-30 flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl text-slate-700 dark:text-slate-200 shadow-lg hover:border-blue-500/60 hover:text-blue-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-          >
-            <ArrowUp className="h-4 w-4" />
-          </motion.button>
-        )}
-      </AnimatePresence>
-    </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {QUICK_DESTINATIONS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="group rounded-2xl border border-slate-200/80 dark:border-slate-800/90 bg-white/85 dark:bg-slate-900/60 p-5 flex items-start justify-between gap-4 hover:border-blue-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/5 transition-all"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all mt-1" />
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
   );
 };

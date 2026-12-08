@@ -6,7 +6,7 @@ import { SectionHeading } from './SectionHeading';
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="py-24 sm:py-28 relative">
+    <section id="about" className="py-14 sm:py-20 relative">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="About Me"

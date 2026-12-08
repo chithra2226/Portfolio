@@ -1,22 +1,22 @@
 import { useEffect, useState } from 'react';
 
-export function useActiveSection(sectionIds: string[], offset = 130) {
+export function useActiveSection(sectionIds: string[], offset = 120) {
   const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? 'home');
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPos = window.scrollY + offset;
-
       let current = sectionIds[0] ?? 'home';
+
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (!el) continue;
-        if (el.offsetTop <= scrollPos) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offset) {
           current = id;
         }
       }
 
-      // If near the bottom of the page, highlight the last section (contact)
+      // Highlight the last section when scrolled to the bottom of the page
       if (
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 40
@@ -29,7 +29,11 @@ export function useActiveSection(sectionIds: string[], offset = 130) {
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, [sectionIds, offset]);
 
   return activeId;

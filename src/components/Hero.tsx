@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -16,13 +17,10 @@ import { useResumePreview } from './ResumePreviewModal';
 import { handleResumeDownload } from '../utils/resume';
 
 export const Hero: React.FC = () => {
+  const navigate = useNavigate();
   const { showToast } = useToast();
   const { openPreview } = useResumePreview();
   const hasLinkedIn = isConfiguredUrl(portfolioData.linkedin);
-
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
 
   return (
     <section
@@ -85,7 +83,7 @@ export const Hero: React.FC = () => {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
-                onClick={() => scrollTo('projects')}
+                onClick={() => navigate('/projects')}
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/35 hover:brightness-110 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               >
                 <span>View My Projects</span>
@@ -112,7 +110,7 @@ export const Hero: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => scrollTo('contact')}
+                onClick={() => navigate('/contact')}
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-300/80 dark:border-slate-800 bg-transparent px-5 py-3 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               >
                 <Mail className="h-4 w-4" />
