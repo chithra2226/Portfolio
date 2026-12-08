@@ -1,19 +1,29 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Briefcase, Code2, FileText, FolderGit2, Mail, User } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  Briefcase,
+  Code2,
+  FileText,
+  FolderGit2,
+  GraduationCap,
+  Mail,
+  User,
+} from 'lucide-react';
 import { Hero } from '../components/Hero';
 
 const QUICK_DESTINATIONS = [
   {
     to: '/about',
-    title: 'About & Education',
-    description: 'B.E. CSE (8.89 CGPA), academic background & leadership.',
+    title: 'About Me',
+    description: 'Academic journey, career goal, and leadership roles.',
     icon: User,
   },
   {
     to: '/skills',
-    title: 'Skills & Certifications',
-    description: 'Java, React, Flutter, NPTEL, AWS Academy & workshops.',
+    title: 'Technical Skills',
+    description: 'Java, Python, React.js, Flutter, Dart, and AI focus.',
     icon: Code2,
   },
   {
@@ -27,6 +37,18 @@ const QUICK_DESTINATIONS = [
     title: 'Internship Experience',
     description: 'React Development Internship at Signpro Technologies.',
     icon: Briefcase,
+  },
+  {
+    to: '/education',
+    title: 'Education',
+    description: 'B.E. CSE (8.89 CGPA) at Unnamalai Institute of Technology.',
+    icon: GraduationCap,
+  },
+  {
+    to: '/certifications',
+    title: 'Certifications',
+    description: 'NPTEL Java, AWS Academy, Great Learning & masterclasses.',
+    icon: Award,
   },
   {
     to: '/resume',
@@ -64,16 +86,16 @@ export const Home: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {QUICK_DESTINATIONS.map((item) => {
               const Icon = item.icon;
               return (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="group rounded-2xl border border-slate-200/80 dark:border-slate-800/90 bg-white/85 dark:bg-slate-900/60 p-5 flex items-start justify-between gap-4 hover:border-blue-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/5 transition-all"
+                  className="group rounded-2xl border border-slate-200/80 dark:border-slate-800/90 bg-white/85 dark:bg-slate-900/60 p-5 flex items-start justify-between gap-3 hover:border-blue-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/5 transition-all"
                 >
-                  <div className="flex items-start gap-3.5">
+                  <div className="flex items-start gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                       <Icon className="h-5 w-5" />
                     </div>

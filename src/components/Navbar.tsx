@@ -66,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
         {/* Desktop Route Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-1"
+          className="hidden lg:flex items-center gap-0.5 xl:gap-1"
         >
           {portfolioData.navLinks.map((item) => (
             <NavLink
@@ -74,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
               to={item.path}
               end={item.path === '/'}
               className={({ isActive }) =>
-                `relative px-3.5 py-2 text-sm font-medium rounded-xl transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                `relative whitespace-nowrap px-2.5 xl:px-3 py-1.5 text-[13px] xl:text-sm font-medium rounded-xl transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                   isActive
                     ? 'text-blue-600 dark:text-white'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/45 dark:hover:bg-white/5'

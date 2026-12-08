@@ -45,6 +45,8 @@ export interface ExperienceItem {
 export interface EducationItem {
   id: string;
   degree: string;
+  department?: string;
+  currentYear?: string;
   institution: string;
   period: string;
   scoreLabel: string;
@@ -139,6 +141,8 @@ export const portfolioData = {
     { id: 'skills', path: '/skills', label: 'Skills' },
     { id: 'projects', path: '/projects', label: 'Projects' },
     { id: 'experience', path: '/experience', label: 'Experience' },
+    { id: 'education', path: '/education', label: 'Education' },
+    { id: 'certifications', path: '/certifications', label: 'Certifications' },
     { id: 'resume', path: '/resume', label: 'Resume' },
     { id: 'contact', path: '/contact', label: 'Contact' },
   ],
@@ -296,6 +300,8 @@ export const portfolioData = {
     {
       id: 'be-cse',
       degree: 'B.E. Computer Science and Engineering',
+      department: 'Computer Science and Engineering (CSE)',
+      currentYear: 'Third Year (3rd Year)',
       institution: 'Unnamalai Institute of Technology, Kovilpatti',
       period: '2025–2028 | Expected Graduation: 2028',
       scoreLabel: 'Current CGPA',

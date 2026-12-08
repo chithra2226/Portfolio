@@ -6,7 +6,7 @@ import { SectionHeading } from './SectionHeading';
 
 export const Education: React.FC = () => {
   return (
-    <section id="education" className="py-24 sm:py-28">
+    <section id="education" className="py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Education"
@@ -59,6 +59,31 @@ export const Education: React.FC = () => {
                   <p className="mt-1.5 text-sm font-medium text-blue-600 dark:text-blue-400">
                     {edu.institution}
                   </p>
+
+                  {(edu.department || edu.currentYear) && (
+                    <dl className="mt-3.5 grid grid-cols-1 gap-2">
+                      {edu.department && (
+                        <div className="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-950/50 px-3 py-2">
+                          <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Department
+                          </dt>
+                          <dd className="mt-0.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                            {edu.department}
+                          </dd>
+                        </div>
+                      )}
+                      {edu.currentYear && (
+                        <div className="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-950/50 px-3 py-2">
+                          <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Current Year
+                          </dt>
+                          <dd className="mt-0.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                            {edu.currentYear}
+                          </dd>
+                        </div>
+                      )}
+                    </dl>
+                  )}
 
                   <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                     {edu.details}
